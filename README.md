@@ -1,73 +1,66 @@
-# React + TypeScript + Vite
+# Beautiful 3D To-Do
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+這是一個使用 **React Three Fiber** 和 **Vite** 建構的極簡風格 3D 待辦事項應用程式。
 
-Currently, two official plugins are available:
+它結合了玻璃擬態 (Glassmorphism) 設計、真實的 3D 互動按鈕，以及流暢的動畫效果，旨在提供一種高級且令人愉悅的任務管理體驗。
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## ✨ 特色
 
-## React Compiler
+-   **極簡美學 (Clean Aesthetic)**: 採用啞光黑背景與水晶般清晰的磨砂玻璃材質。
+-   **真實 3D 互動 (True 3D Interactions)**: 所有的操作按鈕（完成、刪除）皆為 3D 實體，點擊時具有物理反饋動畫。
+-   **混合式 UI (Hybrid UI)**: 結合了 3D 場景與無障礙的 HTML/CSS 介面（如懸浮輸入框）。
+-   **現代技術堆疊**:
+    -   React 19
+    -   TypeScript
+    -   React Three Fiber (R3F) + Drei
+    -   Tailwind CSS v4
+    -   Zustand (狀態管理)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🚀 快速開始
 
-## Expanding the ESLint configuration
+### 前置需求
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+確保您的電腦已安裝 [Node.js](https://nodejs.org/) (建議 v18 以上)。
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### 安裝
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+1.  克隆此專案：
+    ```bash
+    git clone https://github.com/kevintsai1202/beautiful_todo.git
+    cd beautiful_todo
+    ```
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+2.  安裝依賴套件：
+    ```bash
+    npm install
+    ```
+
+### 開發模式
+
+啟動本地開發伺服器：
+
+```bash
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+開啟瀏覽器並訪問 `http://localhost:5173`。
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### 建置生產版本
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run build
 ```
+
+## 🛠️ 專案結構
+
+-   `src/components/canvas`: 所有 3D 相關組件 (R3F)
+    -   `Experience.tsx`: 主場景設定 (光照、控制)
+    -   `TodoContainer.tsx`: 玻璃容器與列表邏輯
+    -   `TodoItem.tsx`: 單個待辦事項的 3D 呈現
+-   `src/components/ui`: 2D HTML 介面組件
+    -   `TodoInput.tsx`: 懸浮輸入框
+-   `src/store`: Zustand 狀態管理
+
+## 授權
+
+MIT License
